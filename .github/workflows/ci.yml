@@ -1,0 +1,70 @@
+name: ci
+
+# Runs on branch pushes and pull requests, and is called by release.yml before it publishes,
+# so a release is verified by exactly these steps. Tag pushes are left to release.yml.
+# Actions are pinned by commit SHA; the comment names the release tag the SHA was resolved from.
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Extension checks
+        run: npm run check
+      - name: Build and verify both ZIP files
+        run: |
+          npm run kit
+          echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end (Chromium)
+        run: npm run e2e
+
+      - name: Test both localized interfaces
+        run: npm run ui
+
+      - name: End-to-end (Microsoft Edge on Linux)
+        run: |
+          if ! command -v microsoft-edge >/dev/null; then
+            npx playwright install msedge
+          fi
+          microsoft-edge --version
+          EDGE_BIN="$(command -v microsoft-edge)" npm run e2e
+
+      - name: Save the upload-ready package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/toolbox-for-brain-${{ env.VERSION }}.zip
+          archive: false
+          if-no-files-found: error
+
+      - name: Save the listing kit separately
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/toolbox-for-brain-${{ env.VERSION }}-edge-kit.zip
+          archive: false
+          if-no-files-found: error

@@ -80,6 +80,8 @@
         state.offsetX = Number(result.ytResize_offsetX) || 0;
         state.offsetY = Number(result.ytResize_offsetY) || 0;
         applyTransform();
+        const label = document.querySelector(".yt-tools-fs-scale");
+        if (label) label.textContent = state.scale.toFixed(2) + "x";
       }
     );
   }
@@ -92,7 +94,11 @@
     if (changes.ytResize_fullscreenOnly) { state.fullscreenOnly = changes.ytResize_fullscreenOnly.newValue; changed = true; }
     if (changes.ytResize_offsetX) { state.offsetX = Number(changes.ytResize_offsetX.newValue) || 0; changed = true; }
     if (changes.ytResize_offsetY) { state.offsetY = Number(changes.ytResize_offsetY.newValue) || 0; changed = true; }
-    if (changed) applyTransform();
+    if (changed) {
+      applyTransform();
+      const label = document.querySelector(".yt-tools-fs-scale");
+      if (label) label.textContent = state.scale.toFixed(2) + "x";
+    }
   });
 
   document.addEventListener("fullscreenchange", function () {
@@ -178,26 +184,19 @@
     scaleLabel.className = "yt-tools-fs-scale";
     scaleLabel.textContent = state.scale.toFixed(2) + "x";
 
-    // Update scale label on storage change
-    chrome.storage.onChanged.addListener(function (changes) {
-      if (changes.ytResize_scale) {
-        scaleLabel.textContent = Number(changes.ytResize_scale.newValue).toFixed(2) + "x";
-      }
-    });
-
     var btnWide = document.createElement("button");
     btnWide.className = "yt-tools-fs-btn";
-    btnWide.textContent = "WideFit";
+    btnWide.textContent = chrome.i18n.getMessage("fitWidth");
     btnWide.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); applyFit("fitWidth"); });
 
     var btnTall = document.createElement("button");
     btnTall.className = "yt-tools-fs-btn";
-    btnTall.textContent = "TallFit";
+    btnTall.textContent = chrome.i18n.getMessage("fitHeight");
     btnTall.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); applyFit("fitHeight"); });
 
     var btnReset = document.createElement("button");
     btnReset.className = "yt-tools-fs-btn";
-    btnReset.textContent = "Reset";
+    btnReset.textContent = chrome.i18n.getMessage("reset");
     btnReset.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
       chrome.storage.local.set({ ytResize_scale: 1.0, ytResize_offsetX: 0, ytResize_offsetY: 0 });
@@ -250,7 +249,6 @@
   // ── Init ──
 
   function init() {
-    console.log("[YT-Tools] Content script loaded:", location.href);
     loadSettings();
     spaObserver.observe(document.body, { childList: true, subtree: true });
     ensureOverlayWithRetry(20);

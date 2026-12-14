@@ -1,0 +1,26 @@
+Single purpose
+Help people control distracting browsing by blocking sites they choose, taking timed breaks and limiting distractions in the video viewing area.
+
+storage
+Keep user-defined domains, schedules, preferences and video settings on the device. Keep a temporary break and its expiry in session storage.
+
+tabs
+Read the active tab URL to show the current domain and offer one-click blocking. When rules change, compare open tab URLs locally and reload affected tabs so already playing pages stop. Reopen the current page after the user starts a break. No browsing log is stored or sent to the publisher.
+
+alarms
+Apply schedule transitions and end timed breaks while the background worker is idle. Recheck the local clock while timed rules exist.
+
+declarativeNetRequest
+Ask Microsoft Edge to block page and frame navigation to domains selected by the user, with temporary exceptions for standard rules. No requests are sent to a filtering server.
+
+https://www.youtube.com/*
+Use packaged scripts on desktop YouTube to hide selected page sections and change video size and position, including fullscreen controls.
+
+Remote code
+No. All executable code, styles and resources are included in the package.
+
+Data usage
+No personal information is transmitted to or collected by the publisher or a third party. Tab URLs and YouTube page elements are processed locally. User-entered site rules and settings stay in the local browser profile. No telemetry, tracking, advertising, sale or transfer. User-initiated exports create local JSON files.
+
+Privacy policy URL
+https://github.com/2lab-ai/tools/blob/main/PRIVACY.md

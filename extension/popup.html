@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Toolbox for Brain</title><link rel="stylesheet" href="popup.css"></head>
+<body class="popup">
+<header class="line"><img src="icons/48.png" alt="" width="25" height="25">Toolbox for Brain<span class="grow"></span><button class="link" data-options data-i18n="settings"></button></header>
+<main>
+<div class="line"><strong id="site" class="grow"></strong><span class="pill" id="state" hidden></span></div>
+<button id="block" class="primary full" data-i18n="block" hidden></button>
+<div id="break" hidden>
+<p class="sub" id="scope"></p>
+<div class="line times" id="times"></div>
+</div>
+<div id="remaining" hidden>
+<div class="line"><strong class="grow" id="timer"></strong><button data-i18n="stop" id="stop"></button></div>
+</div>
+<p class="sub" id="info" hidden></p>
+<details id="fit" hidden>
+<summary data-i18n="fit"></summary>
+<select id="behavior" data-label="fit"><option value="zoom" data-i18n="zoom"></option><option value="stretch" data-i18n="stretch"></option><option value="off" data-i18n="disabled"></option></select>
+<label class="line"><span data-i18n="scale"></span><input type="range" min="1" max="8" step="0.01" id="scale" class="grow"><output id="factor"></output></label>
+<div class="line times" id="ratios"></div>
+<div class="line"><button id="fitWidth" data-i18n="fitWidth"></button><button id="fitHeight" data-i18n="fitHeight"></button><button id="reset" data-i18n="reset"></button></div>
+<label class="line">X<input class="grow" id="offsetX" type="range" min="-50" max="50"></label>
+<label class="line">Y<input class="grow" id="offsetY" type="range" min="-50" max="50"></label>
+<label class="line"><input id="fullscreenOnly" type="checkbox"><span data-i18n="fullscreen"></span></label>
+</details>
+<p role="status" id="message"></p>
+</main><script type="module" src="popup.js"></script></body></html>
