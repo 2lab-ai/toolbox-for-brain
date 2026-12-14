@@ -1,0 +1,21 @@
+{
+  "name": "toolbox-for-brain",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-policy.mjs",
+    "zip": "node scripts/build-zip.mjs",
+    "e2e": "node e2e/browser.mjs",
+    "assets": "node scripts/assets.mjs && node e2e/interface.mjs --screens",
+    "kit": "npm run zip && node scripts/kit.mjs",
+    "ui": "node e2e/interface.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

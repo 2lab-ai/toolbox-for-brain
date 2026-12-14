@@ -1,0 +1,224 @@
+{
+  "description": {
+    "message": "방해되는 사이트를 차단하고 원하는 시간만큼 잠깐 열어 보세요. 유튜브 쇼츠, 추천, 댓글을 숨길 수 있습니다. 설정은 이 기기에만 저장됩니다."
+  },
+  "zoom_in": {
+    "message": "동영상 확대"
+  },
+  "zoom_out": {
+    "message": "동영상 축소"
+  },
+  "local": {
+    "message": "이 기기에만 저장"
+  },
+  "title": {
+    "message": "사이트 차단 설정"
+  },
+  "intro": {
+    "message": "차단할 사이트와 시간을 정하세요. 하위 도메인에도 같은 규칙이 적용됩니다."
+  },
+  "newRule": {
+    "message": "사이트 추가"
+  },
+  "website": {
+    "message": "도메인 또는 주소"
+  },
+  "mode": {
+    "message": "차단 방식"
+  },
+  "strict": {
+    "message": "항상 차단"
+  },
+  "timed": {
+    "message": "일반 차단"
+  },
+  "schedule": {
+    "message": "요일별 예약"
+  },
+  "strictHint": {
+    "message": "잠깐 허용해도 차단을 유지합니다. 설정에서 규칙을 삭제할 수 있습니다."
+  },
+  "timedHint": {
+    "message": "도구 모음에서 5분부터 60분까지 잠깐 허용할 수 있습니다."
+  },
+  "scheduleHint": {
+    "message": "기기 시각 기준입니다. 자정을 넘기면 다음 날 종료하며, 잠깐 허용이 적용되지 않습니다."
+  },
+  "days": {
+    "message": "시작 요일"
+  },
+  "day0": {
+    "message": "일"
+  },
+  "day1": {
+    "message": "월"
+  },
+  "day2": {
+    "message": "화"
+  },
+  "day3": {
+    "message": "수"
+  },
+  "day4": {
+    "message": "목"
+  },
+  "day5": {
+    "message": "금"
+  },
+  "day6": {
+    "message": "토"
+  },
+  "from": {
+    "message": "시작"
+  },
+  "to": {
+    "message": "종료"
+  },
+  "add": {
+    "message": "규칙 추가"
+  },
+  "interrupt": {
+    "message": "차단이 시작되면 해당 탭이 새로고침됩니다. 작성 중인 내용은 먼저 저장하세요."
+  },
+  "rules": {
+    "message": "등록한 사이트"
+  },
+  "exportRules": {
+    "message": "규칙 내보내기"
+  },
+  "importRules": {
+    "message": "규칙 가져오기"
+  },
+  "backupHint": {
+    "message": "기존 규칙에 추가합니다. 이전 버전의 JSON 도메인 목록도 지원합니다."
+  },
+  "empty": {
+    "message": "등록된 사이트가 없습니다. 도구 모음 버튼으로 지금 보는 사이트를 차단할 수 있습니다."
+  },
+  "daily": {
+    "message": "매일"
+  },
+  "remove": {
+    "message": "삭제"
+  },
+  "confirm": {
+    "message": "이 규칙을 삭제할까요?"
+  },
+  "on": {
+    "message": "차단 중"
+  },
+  "off": {
+    "message": "비활성"
+  },
+  "added": {
+    "message": "규칙을 추가했습니다."
+  },
+  "duplicate": {
+    "message": "이미 등록된 규칙입니다."
+  },
+  "removed": {
+    "message": "규칙을 삭제했습니다."
+  },
+  "imported": {
+    "message": "규칙을 가져왔습니다."
+  },
+  "saved": {
+    "message": "저장했습니다."
+  },
+  "skipped": {
+    "message": "이전 목록에서 가져오지 못한 항목을 확인하세요."
+  },
+  "invalid": {
+    "message": "주소, 요일, 시작·종료 시간 또는 JSON 형식을 확인하세요."
+  },
+  "limit": {
+    "message": "규칙은 최대 500개까지 저장할 수 있습니다."
+  },
+  "error": {
+    "message": "적용하지 못했습니다. 다시 시도하거나 확장 프로그램을 새로고침하세요."
+  },
+  "advanced": {
+    "message": "잠깐 허용 및 유튜브 설정"
+  },
+  "perSite": {
+    "message": "잠깐 허용을 현재 사이트에만 적용"
+  },
+  "perSiteHint": {
+    "message": "기본값은 일반 차단 전체 허용입니다. 설정을 바꾸면 현재 허용 시간이 끝납니다."
+  },
+  "youtube": {
+    "message": "유튜브에서 숨기기"
+  },
+  "shorts": {
+    "message": "쇼츠 링크와 목록"
+  },
+  "home": {
+    "message": "홈 피드"
+  },
+  "related": {
+    "message": "추천 동영상"
+  },
+  "comments": {
+    "message": "댓글"
+  },
+  "ytHint": {
+    "message": "www.youtube.com에 적용됩니다. 직접 연 영상은 재생할 수 있습니다. 영상 크기는 유튜브에서 확장 프로그램을 눌러 조절하세요."
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "block": {
+    "message": "이 사이트 차단"
+  },
+  "noTab": {
+    "message": "웹사이트를 선택하세요"
+  },
+  "noTabHint": {
+    "message": "차단할 웹사이트를 열거나 설정에서 규칙을 관리하세요."
+  },
+  "thisOnly": {
+    "message": "이 사이트만 잠깐 허용"
+  },
+  "relax": {
+    "message": "일반 차단 전체 잠깐 허용"
+  },
+  "locked": {
+    "message": "잠깐 허용이 적용되지 않는 규칙입니다."
+  },
+  "stop": {
+    "message": "다시 차단"
+  },
+  "minute": {
+    "message": "분"
+  },
+  "fit": {
+    "message": "동영상 크기"
+  },
+  "zoom": {
+    "message": "확대"
+  },
+  "stretch": {
+    "message": "가로 늘리기"
+  },
+  "disabled": {
+    "message": "사용 안 함"
+  },
+  "scale": {
+    "message": "배율"
+  },
+  "fitWidth": {
+    "message": "너비 맞춤"
+  },
+  "fitHeight": {
+    "message": "높이 맞춤"
+  },
+  "reset": {
+    "message": "초기화"
+  },
+  "fullscreen": {
+    "message": "전체 화면에서만 적용"
+  },
+  "reload": {
+    "message": "동영상 페이지를 새로고침하세요."
+  }
+}

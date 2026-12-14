@@ -187,17 +187,17 @@
 
     var btnWide = document.createElement("button");
     btnWide.className = "yt-tools-fs-btn";
-    btnWide.textContent = "WideFit";
+    btnWide.textContent = chrome.i18n.getMessage("fitWidth");
     btnWide.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); applyFit("fitWidth"); });
 
     var btnTall = document.createElement("button");
     btnTall.className = "yt-tools-fs-btn";
-    btnTall.textContent = "TallFit";
+    btnTall.textContent = chrome.i18n.getMessage("fitHeight");
     btnTall.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); applyFit("fitHeight"); });
 
     var btnReset = document.createElement("button");
     btnReset.className = "yt-tools-fs-btn";
-    btnReset.textContent = "Reset";
+    btnReset.textContent = chrome.i18n.getMessage("reset");
     btnReset.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
       chrome.storage.local.set({ ytResize_scale: 1.0, ytResize_offsetX: 0, ytResize_offsetY: 0 });
@@ -250,7 +250,6 @@
   // ── Init ──
 
   function init() {
-    console.log("[YT-Tools] Content script loaded:", location.href);
     loadSettings();
     spaObserver.observe(document.body, { childList: true, subtree: true });
     ensureOverlayWithRetry(20);

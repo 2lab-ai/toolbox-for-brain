@@ -1,0 +1,224 @@
+{
+  "description": {
+    "message": "Block distracting sites, take timed breaks and hide YouTube Shorts, recommendations or comments. Your settings stay on this device."
+  },
+  "zoom_in": {
+    "message": "Increase video zoom"
+  },
+  "zoom_out": {
+    "message": "Decrease video zoom"
+  },
+  "local": {
+    "message": "Stored on this device"
+  },
+  "title": {
+    "message": "Site rules"
+  },
+  "intro": {
+    "message": "Choose which sites to block and when. Each rule also covers subdomains."
+  },
+  "newRule": {
+    "message": "Add a site"
+  },
+  "website": {
+    "message": "Domain or URL"
+  },
+  "mode": {
+    "message": "When to block"
+  },
+  "strict": {
+    "message": "Always block"
+  },
+  "timed": {
+    "message": "Standard block"
+  },
+  "schedule": {
+    "message": "Weekly schedule"
+  },
+  "strictHint": {
+    "message": "Breaks never unlock this rule. You can remove it here."
+  },
+  "timedHint": {
+    "message": "Choose a break of 5 to 60 minutes from the toolbar."
+  },
+  "scheduleHint": {
+    "message": "Local time. A time range can end the next day. Breaks do not apply."
+  },
+  "days": {
+    "message": "Start days"
+  },
+  "day0": {
+    "message": "Su"
+  },
+  "day1": {
+    "message": "Mo"
+  },
+  "day2": {
+    "message": "Tu"
+  },
+  "day3": {
+    "message": "We"
+  },
+  "day4": {
+    "message": "Th"
+  },
+  "day5": {
+    "message": "Fr"
+  },
+  "day6": {
+    "message": "Sa"
+  },
+  "from": {
+    "message": "From"
+  },
+  "to": {
+    "message": "Until"
+  },
+  "add": {
+    "message": "Add rule"
+  },
+  "interrupt": {
+    "message": "Blocking reloads matching open tabs. Save unfinished work first."
+  },
+  "rules": {
+    "message": "Your sites"
+  },
+  "exportRules": {
+    "message": "Export rules"
+  },
+  "importRules": {
+    "message": "Import rules"
+  },
+  "backupHint": {
+    "message": "Import merges rules. Older JSON domain lists are supported."
+  },
+  "empty": {
+    "message": "No sites yet. Use the toolbar button to block the page you are on."
+  },
+  "daily": {
+    "message": "Every day"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "confirm": {
+    "message": "Remove this rule for"
+  },
+  "on": {
+    "message": "Blocked"
+  },
+  "off": {
+    "message": "Inactive"
+  },
+  "added": {
+    "message": "Rule added."
+  },
+  "duplicate": {
+    "message": "This rule is already on your list."
+  },
+  "removed": {
+    "message": "Rule removed."
+  },
+  "imported": {
+    "message": "Rules imported."
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "skipped": {
+    "message": "Check these entries from your old list."
+  },
+  "invalid": {
+    "message": "Check the domain, selected days, start and end times or JSON format."
+  },
+  "limit": {
+    "message": "You can save up to 500 rules."
+  },
+  "error": {
+    "message": "Could not apply this change. Retry or reload the extension."
+  },
+  "advanced": {
+    "message": "Break settings and YouTube"
+  },
+  "perSite": {
+    "message": "Only allow the current site during a break"
+  },
+  "perSiteHint": {
+    "message": "By default, a break opens all standard sites. Changing this setting ends your current break."
+  },
+  "youtube": {
+    "message": "Hide on YouTube"
+  },
+  "shorts": {
+    "message": "Shorts links and shelves"
+  },
+  "home": {
+    "message": "Home feed"
+  },
+  "related": {
+    "message": "Related videos"
+  },
+  "comments": {
+    "message": "Comments"
+  },
+  "ytHint": {
+    "message": "Applies to www.youtube.com. Direct video links still work. Video sizing is available in the toolbar on YouTube."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "block": {
+    "message": "Block this site"
+  },
+  "noTab": {
+    "message": "No website selected"
+  },
+  "noTabHint": {
+    "message": "Open a website to block it or change rules in Settings."
+  },
+  "thisOnly": {
+    "message": "Allow just this site for"
+  },
+  "relax": {
+    "message": "Allow all standard sites for"
+  },
+  "locked": {
+    "message": "This rule stays active during breaks."
+  },
+  "stop": {
+    "message": "End break"
+  },
+  "minute": {
+    "message": "m"
+  },
+  "fit": {
+    "message": "Video size"
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "stretch": {
+    "message": "Stretch horizontally"
+  },
+  "disabled": {
+    "message": "Off"
+  },
+  "scale": {
+    "message": "Scale"
+  },
+  "fitWidth": {
+    "message": "Fit width"
+  },
+  "fitHeight": {
+    "message": "Fit height"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "fullscreen": {
+    "message": "Fullscreen only"
+  },
+  "reload": {
+    "message": "Reload the video page first."
+  }
+}
