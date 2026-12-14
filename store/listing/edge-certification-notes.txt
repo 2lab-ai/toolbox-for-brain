@@ -1,4 +1,4 @@
-Toolbox for Brain 0.3.0 for Microsoft Edge desktop. No account, credentials, payment or external service is needed.
+Toolbox for Brain 0.3.1 for Microsoft Edge desktop. No account, credentials, payment or external service is needed.
 
 1. Open https://example.com/ and click the extension icon. Click Block this site. Edge may show its standard blocked-by-client page. This is expected. The extension does not replace browser error pages.
 2. Reopen the popup on that tab. Choose 15m. The page should reload and a countdown should appear when you reopen the popup. Choose End break to reapply the block. The default break covers all standard rules.

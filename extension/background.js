@@ -60,6 +60,10 @@ async function sync(rules, pause) {
     await chrome.alarms.clear(timer);
     await chrome.alarms.clear(safety);
   }
+  if (state.pass) {
+    await chrome.action.setBadgeBackgroundColor({color:'#111111'});
+    await chrome.action.setBadgeTextColor({color:'#FFFFFF'});
+  }
   await chrome.action.setBadgeText({text:state.pass ? String(Math.ceil((state.pass.until-Date.now())/60000)) : ''});
   if (state.dynamic.length && (changed || ended)) await interrupt(state.blocked);
   return state.pass;

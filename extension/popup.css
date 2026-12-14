@@ -1,18 +1,18 @@
-:root{color-scheme:light;--ink:#123a34;--brand:#096951;--pale:#d9f5e7;--line:#dce5df;--quiet:#536e66;--bg:#f4f7f3;--white:#fff}
+:root{color-scheme:light;--ink:#101010;--brand:#090909;--pale:#f4f4f4;--line:#dedede;--quiet:#606060;--bg:#f7f7f7;--white:#fff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,"Noto Sans CJK KR",sans-serif;margin:0;word-break:keep-all}
+body{color:var(--ink);background:var(--bg);font:15px/1.5 Inter,system-ui,"Noto Sans CJK KR",sans-serif;margin:0;word-break:keep-all}
 h1,h2,p{margin:0}
 h1{font-size:34px;line-height:1.24;letter-spacing:-1.2px}
 h2{font-size:19px;letter-spacing:-.45px}
 button,input,select{font:inherit;color:inherit;accent-color:var(--brand)}
-button,input:not([type=checkbox],[type=range]),select{border:1px solid var(--line);border-radius:9px;background:var(--white);padding:9px 13px}
+button,input:not([type=checkbox],[type=range]),select{border:1px solid var(--line);border-radius:7px;background:var(--white);padding:9px 13px}
 button,summary,select,[type=checkbox]{cursor:pointer}
 button,summary{font-weight:650}
 button:hover{background:var(--bg);border-color:var(--brand)}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #59b994;outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #222222;outline-offset:2px}
 button.primary{background:var(--brand);color:white;border-color:var(--brand)}
-button.primary:hover{background:#064a3b}
+button.primary:hover{background:#333333}
 .full{width:100%;padding:12px 0;margin-top:18px}
 .line{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -21,7 +21,7 @@ header{background:var(--white);border-bottom:1px solid var(--line);padding:16px 
 .options main{padding:26px 0}
 .intro{margin:6px 0 21px;color:var(--quiet);font-size:16px}
 .grid{display:grid;grid-template-columns:minmax(320px, .85fr) minmax(370px, 1.25fr);gap:22px;align-items:start}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px #0c402d04;padding:19px 24px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #00000004;padding:19px 24px}
 .sub{font-size:13px;color:var(--quiet);font-weight:400;letter-spacing:0;line-height:1.6;overflow-wrap:anywhere}
 p.sub{margin-top:10px}
 label,.label{display:block;font-size:14px;font-weight:600;margin:13px 0 5px}
@@ -29,9 +29,9 @@ input[type=text],input[type=time],select{width:100%}
 input[type=checkbox]{width:18px;height:18px;margin:0}
 input[type=time]{margin-top:5px}
 #days{gap:5px}
-#days button{flex:1;border-radius:10px;padding:8px 0;font-size:13px}
-#days button[aria-pressed=true]{color:var(--brand);border-color:#b6e4ce;background:var(--pale)}
-.count,.pill{font-weight:660;font-size:12px;padding:4px 10px;border-radius:50px;background:var(--pale);color:var(--brand)}
+#days button{flex:1;border-radius:7px;padding:8px 0;font-size:13px}
+#days button[aria-pressed=true]{color:white;border-color:var(--brand);background:var(--brand)}
+.count,.pill{font-weight:660;font-size:12px;padding:4px 10px;border-radius:50px;background:var(--brand);color:white}
 .muted,.count{background:var(--bg);color:var(--quiet)}
 #list{margin-top:18px}
 .rule{border-top:1px solid var(--line);padding:10px 0;gap:16px}
@@ -48,11 +48,11 @@ input[type=time]{margin-top:5px}
 .popup{width:316px;background:var(--white);font-size:14px}
 .popup header{font-size:15px;letter-spacing:-.35px;padding:14px 18px;gap:8px}
 .popup main{padding:18px 18px 20px}
-.popup .link{border:none;font-size:13px;color:var(--brand);padding:4px 0 4px 8px}
-#site{font-size:17px;letter-spacing:-.4px}
+.popup .link{border:none;font-size:13px;color:var(--brand);padding:4px 0 4px 8px;letter-spacing:-.25px}
+#site{font-size:18px;letter-spacing:-.6px}
 .popup .full{margin-top:14px}
 .times{gap:5px;margin:10px 0 0}
-.times button{flex:1;padding:10px 0;font-size:13px;background:var(--pale);border-color:transparent;color:var(--brand)}
+.times button{flex:1;padding:10px 0;font-size:13px;background:var(--white);border-color:#cecece;color:var(--brand)}
 .times button:hover{background:var(--brand);color:white}
 #remaining{margin-top:14px}
 #timer{font-size:27px;font-variant-numeric:tabular-nums}
@@ -66,3 +66,12 @@ input[type=time]{margin-top:5px}
 #filters label{font-size:13px}
 #message:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:12px;padding:10px 16px;max-width:90%}
 .popup #message:not(:empty){position:static;transform:none;max-width:100%}
+::selection{background:#111;color:#fff}
+button{transition:background-color .12s,color .12s,border-color .12s}
+#days button[aria-pressed=true]:hover{background:#393939}
+.popup .link:hover{background:transparent;text-decoration:underline}
+.popup .link{color:#545454}
+.popup .full{font-weight:650}
+#timer,.times{font-variant-numeric:tabular-nums}
+#days button:focus-visible{outline-width:2px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

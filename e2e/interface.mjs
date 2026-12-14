@@ -44,7 +44,7 @@ async function ui(lang, pageName, rules=[]) {
     Object.assign(window.chrome ||= {},{
       runtime,storage:{local:storage({rules}),session:storage(),onChanged:hook()},
       i18n:{getUILanguage:()=>lang,getMessage:key=>messages[key].message},
-      commands:{onCommand:hook()},action:{setBadgeText:async()=>{}},tabs:{query:async()=>[tab],get:async()=>tab,reload:async()=>{}},
+      commands:{onCommand:hook()},action:{setBadgeText:async()=>{},setBadgeBackgroundColor:async()=>{},setBadgeTextColor:async()=>{}},tabs:{query:async()=>[tab],get:async()=>tab,reload:async()=>{}},
       alarms:{onAlarm:hook(),clear:async()=>{},create:async()=>{},get:async()=>null},declarativeNetRequest:dnr
     });
     document.addEventListener('DOMContentLoaded',async()=>{await import('/background.js');window.workerReady();});
@@ -54,7 +54,7 @@ async function ui(lang, pageName, rules=[]) {
 }
 async function canvas(w,h,html,out) {
   const p=await browser.newPage({viewport:{width:w,height:h}});
-  await p.setContent('<style>*{box-sizing:border-box}body{margin:0;background:#073f35;color:white;font-family:Inter,"Noto Sans CJK KR",sans-serif;letter-spacing:-.035em}body:after{content:"";position:absolute;right:-100px;top:-90px;width:620px;height:620px;background:repeating-radial-gradient(circle, transparent 0 32px, #7bfac321 33px 34px);border-radius:50%;z-index:-1}main{height:100%;display:flex;align-items:center;justify-content:space-between}h1,p{margin:0}h1{line-height:1.12;letter-spacing:-.052em}b{color:#a6f4ce}img{display:block}.shot{border-radius:16px;box-shadow:0 18px 45px #001e1a66}.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px}.brand img{width:54px}</style>'+html);
+  await p.setContent('<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#090909;color:white;font-family:Inter,"Noto Sans CJK KR",sans-serif;letter-spacing:-.035em}body:after{content:"";position:absolute;right:-130px;top:-120px;width:710px;height:710px;background:repeating-radial-gradient(circle, transparent 0 32px, #ffffff22 33px 34px);border-radius:50%;z-index:-1}main{height:100%;display:flex;align-items:center;justify-content:space-between}h1,p{margin:0}h1{line-height:1.12;letter-spacing:-.05em}b{color:#adadad}img{display:block}.shot{border-radius:14px;box-shadow:0 18px 45px #00000066}.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px}.brand img{width:54px}</style>'+html);
   await p.evaluate(()=>document.fonts.ready);
   await p.screenshot({path:asset+out});
   await p.close();
@@ -94,8 +94,8 @@ try {
       fs.mkdirSync(asset+dir,{recursive:true});
       await options.screenshot({path:asset+dir+'02-schedule.png'});
       const brand='<div class="brand"><img src="'+logo+'">Toolbox for Brain</div>';
-      const headline=ko?'한 번 눌러 차단.<br><b>필요할 때만<br>잠깐 허용.</b>':'Block a site.<br><b>Take a timed<br>break.</b>';
-      await canvas(1280,800,'<main style="padding:0 104px"><div>'+brand+'<h1 style="font-size:76px;margin-top:70px">'+headline+'</h1><p style="margin-top:45px;font-size:24px;color:#d6ece4">'+(ko?'시간이 끝나면 자동으로 다시 차단합니다.':'Blocking resumes automatically.')+'</p></div><div style="display:grid;gap:36px"><img width="416" class="shot" src="'+block+'"><img width="416" class="shot" src="'+relax+'"></div></main>',dir+'01-quick.png');
+      const headline=ko?'한 번 눌러 차단.<br><b>필요할 때만<br>잠깐 허용.</b>':'Block a site.<br><b>Take a break<br>on a timer.</b>';
+      await canvas(1280,800,'<main style="padding:0 104px"><div>'+brand+'<h1 style="font-size:76px;margin-top:62px">'+headline+'</h1><p style="margin-top:45px;font-size:22px;color:#d1d1d1">'+(ko?'시간이 끝나면 자동으로 다시 차단합니다.':'Blocking resumes automatically.')+'</p></div><div style="display:grid;gap:36px"><img width="416" class="shot" src="'+block+'"><img width="416" class="shot" src="'+relax+'"></div></main>',dir+'01-quick.png');
       await canvas(1400,560,'<main style="padding:0 108px"><div>'+brand+'<h1 style="font-size:74px;margin-top:48px">'+(ko?'보고 싶은 것만<br><b>원하는 시간만큼.</b>':'Choose what to see.<br><b>Choose when.</b>')+'</h1></div><img width="430" class="shot" src="'+relax+'"></main>','promo-marquee-1400x560-'+lang+'.png');
     }
     await options.click('form .primary');
