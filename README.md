@@ -14,9 +14,11 @@ Toolbox for Brain is a Microsoft Edge extension for that moment. Block a site fr
 
 ## How it works
 
-1. **Block the current site.** Open the extension and click **Block this site**. Edge reloads matching tabs. Save anything you’re editing first.
-2. **Give yourself a window.** Even on Edge’s blocked page, the toolbar button still works. Choose a duration. The current tab reloads.
+1. **Block the current site.** Open the extension and click **Block this site**. By default, the page stays visible in grayscale. Playback pauses and you can’t click, type or scroll.
+2. **Give yourself a window.** Choose a duration in the popup. The page returns to color and you can interact with it again. Resume playback when ready.
 3. **Let the timer stop playback.** The popup counts down. Select **End break** to finish early. A break ends when the browser session ends, even if time remains.
+
+To prevent blocked pages from loading, turn off **Settings → Break settings and YouTube → Show blocked sites in grayscale**. Edge then blocks page and frame requests. Switching modes can reload matching tabs, so save unfinished work first. The toolbar still works on Edge’s blocked page.
 
 By default, a break opens **all standard sites**. To open just the current one, go to **Settings → Break settings and YouTube → Only allow the current site during a break**. Always-block rules and active schedules take priority.
 
@@ -58,7 +60,7 @@ Moving devices or changing extension IDs? Export your old rules before you unins
 
 Rules cover a domain and its subdomains, regardless of the path or port. This is a personal browser tool. It does not prevent removal or block other apps. Sleep can delay timer events until the device wakes. YouTube filters work on www.youtube.com and may need updates when its layout changes.
 
-No account or tracking. Edge applies site rules locally. The extension uses tab addresses to identify the current site and reload matching tabs when a block starts. It runs page scripts only on desktop YouTube. The publisher receives no browsing history. [Privacy policy](PRIVACY.md) · [Security](SECURITY.md)
+No account or tracking. Edge applies site rules locally. A packaged script runs on HTTP and HTTPS pages and frames. The extension checks addresses against your rules locally. Grayscale requires site access and the page still communicates with its site. Video controls and filters run only on desktop YouTube. The publisher receives no browsing history. [Privacy policy](PRIVACY.md) · [Security](SECURITY.md)
 
 ## Development and releases
 

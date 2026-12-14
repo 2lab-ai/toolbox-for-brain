@@ -40,7 +40,7 @@ export async function ui(lang, pageName, rules=[], scale) {
     Object.assign(window.chrome ||= {},{
       runtime,storage:{local:storage({rules}),session:storage(),onChanged:hook()},
       i18n:{getUILanguage:()=>lang,getMessage:key=>messages[key].message},
-      commands:{onCommand:hook()},action:{setBadgeText:async()=>{},setBadgeBackgroundColor:async()=>{},setBadgeTextColor:async()=>{}},tabs:{query:async()=>[tab],get:async()=>tab,reload:async()=>{}},
+      commands:{onCommand:hook()},action:{setBadgeText:async()=>{},setBadgeBackgroundColor:async()=>{},setBadgeTextColor:async()=>{}},tabs:{query:async()=>[tab],get:async()=>tab,sendMessage:async()=>true,reload:async()=>{}},
       alarms:{onAlarm:hook(),clear:async()=>{},create:async()=>{},get:async()=>null},declarativeNetRequest:dnr
     });
     document.addEventListener('DOMContentLoaded',async()=>{await import('/background.js');window.workerReady();});
