@@ -37,8 +37,10 @@ try {
   site.setDefaultTimeout(8000);
   await site.goto(url);
   assert.equal(await site.locator('h1').textContent(),'Sample site');
+  // Offscreen cross-origin frames can stop receiving animation frames.
+  const frameWait = {polling:50};
   const gray = (frame,expected=true)=>frame.waitForFunction(wanted=>
-    getComputedStyle(document.documentElement).filter.includes('grayscale(')===wanted,expected);
+    getComputedStyle(document.documentElement).filter.includes('grayscale(')===wanted,expected,frameWait);
   const child=site.frame({url:'https://other.test/player'});
   const play = async frame=>{
     await frame.evaluate(()=>{
@@ -48,7 +50,7 @@ try {
       canvas.getContext('2d').fillRect(0,0,10,10);
       return video.play();
     });
-    await frame.waitForFunction(()=>!document.querySelector('video').paused);
+    await frame.waitForFunction(()=>!document.querySelector('video').paused,undefined,frameWait);
   };
   for (const frame of [site,child]) await play(frame);
   await site.focus('input');
@@ -65,7 +67,7 @@ try {
       video.addEventListener('play',()=>{ window.replayed=true; }, {once:true});
       video.play().catch(()=>{}); // Pausing a new request can reject its promise.
     });
-    await frame.waitForFunction(()=>window.replayed && document.querySelector('video').paused);
+    await frame.waitForFunction(()=>window.replayed && document.querySelector('video').paused,undefined,frameWait);
   }
   const click = async()=>{
     const {x,y}=await site.locator('button').boundingBox();
@@ -164,7 +166,7 @@ try {
   await gray(site,false);
   await gray(media);
   assert(await media.locator('video').evaluate(v=>v.paused));
-  await send({type:'start',host:'other.test',duration:5});
+  assert.equal((await send({type:'start',host:'other.test',duration:5})).pass.host,'*');
   await gray(media,false);
   await gray(player,false);
   await play(media);
@@ -173,7 +175,7 @@ try {
   await gray(player);
   await gray(media);
   assert(await media.locator('video').evaluate(v=>v.paused));
-  await send({type:'start',host:'other.test',duration:5});
+  assert.equal((await send({type:'start',host:'other.test',duration:5})).pass.host,'*');
   await gray(player,false);
   assert.deepEqual(await player.evaluate(()=>{
     const style=document.documentElement.style;
