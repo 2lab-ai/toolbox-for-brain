@@ -80,6 +80,8 @@
         state.offsetX = Number(result.ytResize_offsetX) || 0;
         state.offsetY = Number(result.ytResize_offsetY) || 0;
         applyTransform();
+        const label = document.querySelector(".yt-tools-fs-scale");
+        if (label) label.textContent = state.scale.toFixed(2) + "x";
       }
     );
   }
@@ -92,7 +94,11 @@
     if (changes.ytResize_fullscreenOnly) { state.fullscreenOnly = changes.ytResize_fullscreenOnly.newValue; changed = true; }
     if (changes.ytResize_offsetX) { state.offsetX = Number(changes.ytResize_offsetX.newValue) || 0; changed = true; }
     if (changes.ytResize_offsetY) { state.offsetY = Number(changes.ytResize_offsetY.newValue) || 0; changed = true; }
-    if (changed) applyTransform();
+    if (changed) {
+      applyTransform();
+      const label = document.querySelector(".yt-tools-fs-scale");
+      if (label) label.textContent = state.scale.toFixed(2) + "x";
+    }
   });
 
   document.addEventListener("fullscreenchange", function () {
@@ -177,13 +183,6 @@
     var scaleLabel = document.createElement("span");
     scaleLabel.className = "yt-tools-fs-scale";
     scaleLabel.textContent = state.scale.toFixed(2) + "x";
-
-    // Update scale label on storage change
-    chrome.storage.onChanged.addListener(function (changes) {
-      if (changes.ytResize_scale) {
-        scaleLabel.textContent = Number(changes.ytResize_scale.newValue).toFixed(2) + "x";
-      }
-    });
 
     var btnWide = document.createElement("button");
     btnWide.className = "yt-tools-fs-btn";

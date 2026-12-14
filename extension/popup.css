@@ -18,13 +18,13 @@ button.primary:hover{background:#064a3b}
 .grow{flex:1;min-width:0;overflow-wrap:anywhere}
 header{background:var(--white);border-bottom:1px solid var(--line);padding:16px 0;font-size:18px;font-weight:730;letter-spacing:-.5px}
 .options header>div,.options main{width:min(1020px,92%);margin:auto}
-.options main{padding:42px 0}
-.intro{margin:8px 0 28px;color:var(--quiet);font-size:16px}
+.options main{padding:26px 0}
+.intro{margin:6px 0 21px;color:var(--quiet);font-size:16px}
 .grid{display:grid;grid-template-columns:minmax(320px, .85fr) minmax(370px, 1.25fr);gap:22px;align-items:start}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px #0c402d04;padding:24px 26px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px #0c402d04;padding:19px 24px}
 .sub{font-size:13px;color:var(--quiet);font-weight:400;letter-spacing:0;line-height:1.6;overflow-wrap:anywhere}
 p.sub{margin-top:10px}
-label,.label{display:block;font-size:14px;font-weight:600;margin:17px 0 6px}
+label,.label{display:block;font-size:14px;font-weight:600;margin:13px 0 5px}
 input[type=text],input[type=time],select{width:100%}
 input[type=checkbox]{width:18px;height:18px;margin:0}
 input[type=time]{margin-top:5px}
@@ -34,15 +34,15 @@ input[type=time]{margin-top:5px}
 .count,.pill{font-weight:660;font-size:12px;padding:4px 10px;border-radius:50px;background:var(--pale);color:var(--brand)}
 .muted,.count{background:var(--bg);color:var(--quiet)}
 #list{margin-top:18px}
-.rule{border-top:1px solid var(--line);padding:14px 0;gap:16px}
+.rule{border-top:1px solid var(--line);padding:10px 0;gap:16px}
 .rule:last-child{padding-bottom:0}
 .rule strong{font-size:16px;letter-spacing:-.25px}
 .rule .sub{margin-top:3px}
 .remove{font-weight:400;font-size:20px;border:0;color:var(--quiet);padding:2px 9px}
 .below{margin-top:16px;font-size:13px}
-#advanced{margin-top:22px;padding:18px 26px}
-#advanced h2{margin:22px 0 8px;font-size:16px}
-#filters{display:flex;flex-wrap:wrap;column-gap:30px}
+#advanced{margin-top:15px;padding:14px 20px}
+#advanced h2{margin:12px 0 5px;font-size:16px}
+#filters{display:flex;flex-wrap:wrap;column-gap:20px}
 #filters label{margin:4px 0}
 #message:not(:empty){margin-top:14px;font-size:14px;color:var(--brand)}
 .popup{width:316px;background:var(--white);font-size:14px}
@@ -61,3 +61,8 @@ input[type=time]{margin-top:5px}
 #fit select,#fit .line{margin-top:10px}
 #fit button{font-size:12px;padding:7px 0;flex:1}
 @media(max-width:830px){.grid{grid-template-columns:1fr}.options header .sub{display:none}}
+
+#advanced .sub{margin:5px 0 0;font-size:12px}
+#filters label{font-size:13px}
+#message:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:12px;padding:10px 16px;max-width:90%}
+.popup #message:not(:empty){position:static;transform:none;max-width:100%}

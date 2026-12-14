@@ -30,6 +30,8 @@ try {
   await page.click('form button.primary');
   await page.waitForSelector('.rule');
   await assert.rejects(site.goto(url+'?blocked'),/ERR_BLOCKED_BY_CLIENT|ERR_BLOCKED_BY_ADMINISTRATOR/);
+  const blockedTab=await page.evaluate(async()=> (await chrome.tabs.query({})).find(t=>t.url?.startsWith('http://127.0.0.1:')));
+  assert(blockedTab, 'The blocked URL must remain visible to the toolbar.');
   const send = msg => page.evaluate(m=>chrome.runtime.sendMessage(m),msg);
   const result = await send({type:'start',host:'127.0.0.1',duration:15});
   assert.equal(result.pass.host,'*');

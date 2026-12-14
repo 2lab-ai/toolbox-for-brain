@@ -6,7 +6,7 @@ const timer = 'next-change', safety = 'clock-check';
 let pending = Promise.resolve();
 function enqueue(task) {
   const result = pending.then(task);
-  pending = result.catch(() => console.warn('Could not apply site rules.'));
+  pending = result.catch(() => {});
   return result;
 }
 
@@ -53,7 +53,8 @@ async function sync(rules, pause) {
   if (state.pass) await session.set({pause:state.pass});
   else await session.remove('pause');
   if (Number.isFinite(state.next)) {
-    await chrome.alarms.create(timer, {when:state.next});
+    const alarm = await chrome.alarms.get(timer);
+    if (alarm?.scheduledTime !== state.next) await chrome.alarms.create(timer, {when:state.next});
     if (!(await chrome.alarms.get(safety))) await chrome.alarms.create(safety, {periodInMinutes:1});
   } else {
     await chrome.alarms.clear(timer);
