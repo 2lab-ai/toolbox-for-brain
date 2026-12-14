@@ -15,7 +15,7 @@ for(const scope of ['Dynamic','Session']) {
 }
 globalThis.chrome={
   runtime:{id:'id',getURL:p=>'chrome-extension://id/'+p,onInstalled:hook(),onStartup:hook(),onMessage:hook()},
-  commands:{onCommand:hook()},action:{setBadgeText:async()=>{}},
+  commands:{onCommand:hook()},action:{setBadgeText:async()=>{},setBadgeBackgroundColor:async()=>{},setBadgeTextColor:async()=>{}},
   alarms:{onAlarm:hook(),clear:async k=>alarms.delete(k),get:async k=>alarms.get(k),create:async(k,v)=>alarms.set(k,v)},
   tabs:{query:async()=>[{id:1,url:'https://old.test/video'},{id:2,url:'https://other.test'}],reload:async id=>reloaded.push(id)},
   storage:{local,session},declarativeNetRequest:dnr
