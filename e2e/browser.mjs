@@ -27,18 +27,27 @@ try {
   assert.equal(await site.locator('h1').textContent(),'Sample site');
   await page.bringToFront();
   await page.fill('#host','127.0.0.1');
+  const blocked = site.waitForEvent('load',{timeout:10000});
   await page.click('form button.primary');
+  await blocked;
+  const assertBlocked = async () => {
+    const probe=await context.newPage();
+    try { await assert.rejects(probe.goto(url+'?probe'),/ERR_BLOCKED_BY_CLIENT|ERR_BLOCKED_BY_ADMINISTRATOR/); }
+    finally { await probe.close(); }
+  };
   await page.waitForSelector('.rule');
-  await assert.rejects(site.goto(url+'?blocked'),/ERR_BLOCKED_BY_CLIENT|ERR_BLOCKED_BY_ADMINISTRATOR/);
+  await assertBlocked();
   const blockedTab=await page.evaluate(async()=> (await chrome.tabs.query({})).find(t=>t.url?.startsWith('http://127.0.0.1:')));
   assert(blockedTab, 'The blocked URL must remain visible to the toolbar.');
   const send = msg => page.evaluate(m=>chrome.runtime.sendMessage(m),msg);
   const result = await send({type:'start',host:'127.0.0.1',duration:15});
   assert.equal(result.pass.host,'*');
-  await site.goto(url);
-  assert.equal(await site.locator('h1').textContent(),'Sample site');
+  await page.evaluate(id=>chrome.tabs.reload(id),blockedTab.id);
+  assert.equal(await site.locator('h1').textContent({timeout:10000}),'Sample site');
+  const relocked=site.waitForEvent('load',{timeout:10000});
   await send({type:'stop'});
-  await assert.rejects(site.goto(url+'?stopped'),/ERR_BLOCKED_BY_CLIENT|ERR_BLOCKED_BY_ADMINISTRATOR/);
+  await relocked;
+  await assertBlocked();
   await send({type:'add',rule:{host:'127.0.0.1',mode:'strict'}});
   assert.equal((await send({type:'start',duration:5,host:'127.0.0.1'})).error,'invalid');
   await page.click('summary');

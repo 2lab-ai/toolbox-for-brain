@@ -105,6 +105,11 @@ try {
     await options.check('#shorts');
     await options.waitForFunction(async()=> (await chrome.storage.local.get()).shorts);
     if (screenshots) {
+      options.on('dialog', dialog=>dialog.accept());
+      for(const n of [3,2,1]) {
+        await options.locator('.remove').last().click();
+        await options.waitForFunction(count=>document.querySelectorAll('.rule').length===count,n);
+      }
       await options.selectOption('#mode','timed');
       await options.check('#related');
       await options.locator('#related').blur();
