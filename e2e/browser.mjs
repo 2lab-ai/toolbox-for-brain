@@ -126,6 +126,28 @@ try {
   assert.equal(await other.textContent('button'),'2');
   await other.close();
 
+  // A canceled navigation leaves the original document alive across a mode switch.
+  for (const removeWhilePending of [false,true]) {
+    await send({type:'add',rule:strict});
+    await gray(site);
+    const target='https://pending.test/'+removeWhilePending;
+    const held=Promise.withResolvers();
+    await site.route(target,route=>held.resolve(route),{times:1});
+    const canceled=assert.rejects(site.goto(target),/ERR_ABORTED/);
+    const route=await held.promise;
+    await page.waitForFunction(async url=>(await chrome.tabs.query({})).some(t=>t.pendingUrl===url),target);
+    await send({type:'grayscale',enabled:false});
+    const remove=()=>send({type:'delete',key:JSON.stringify(strict)});
+    if (removeWhilePending) await remove();
+    await route.abort('aborted');
+    await canceled;
+    if (!removeWhilePending) await remove();
+    await gray(site,false);
+    await site.fill('input','editable');
+    assert.equal(await site.textContent('button'),'1');
+    await send({type:'grayscale',enabled:true});
+  }
+
   // An embedded blocked site changes mode without reloading its allowed parent.
   const player=site.frame({url:'https://other.test/player'});
   await site.route('https://media.test/**',route=>route.fulfill({contentType:'text/html',body:sample}));

@@ -39,9 +39,12 @@ async function interrupt(blocked, grayscale) {
   const tabs = await chrome.tabs.query({url: ['https://*/*','http://*/*']});
   await Promise.all(tabs.map(async tab => {
     try {
-      if (!tab.url || (!grayscale && tab.pendingUrl)) return;
+      if (!tab.url) return;
       const match = blocked(hostname(tab.url));
-      if (!grayscale && match) return await chrome.tabs.reload(tab.id);
+      if (!grayscale && match) {
+        if (!tab.pendingUrl) await chrome.tabs.reload(tab.id);
+        return;
+      }
       // An allowed page may embed a blocked site. Each frame checks itself.
       await chrome.tabs.sendMessage(tab.id,{type:'blockChanged',native:!grayscale}).catch(()=>{});
       // Keep the current document up to date if a pending navigation is canceled.

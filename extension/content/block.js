@@ -54,7 +54,12 @@
     if (msg?.type === 'blockReady') return reply(true);
     if (msg?.type !== 'blockChanged') return;
     reply(true); // Acknowledge before requesting the worker's updated decision.
-    if (!msg.native || window !== top) refresh(msg.native);
+    if (msg.native && window === top) {
+      // Only allowed top pages get a native notification. Cancel any old decision.
+      ++revision;
+      release?.();
+      release = undefined;
+    } else refresh(msg.native);
   });
   window.addEventListener('pageshow', event=>{ if (event.persisted) refresh(); });
   if (document.documentElement) refresh();
