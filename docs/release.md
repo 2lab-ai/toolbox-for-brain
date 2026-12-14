@@ -9,8 +9,13 @@ Only extension/ goes into the submission archive. The manifest is at the root. J
 1. Run npm ci, npm test, npm run check and npm run zip.
 2. Install the matching Playwright browser using npx playwright install --with-deps chromium. Run npm run ui for fixture-based English and Korean interface tests. Run npm run e2e for installed-extension tests. Set EDGE_BIN to the Microsoft Edge binary path to run those tests in Edge.
 3. Exercise the [manual reviewer flow](../store/listing/edge-certification-notes.txt). Use a disposable profile. Check service worker errors, timers after sleep and optional filters on current YouTube markup. Automated tests use a local HTTP server and a deterministic YouTube HTML fixture.
-4. The store images are checked in. To refresh them, install Inkscape, Inter and Noto Sans CJK KR and run npm run assets. Inspect all images. The UI renderer uses packaged HTML, CSS and worker logic with test domains, fixture browser APIs and isolated settings.
-5. Run npm run kit. Only the smaller versioned extension ZIP is for upload. The companion kit holds listing copy, instructions, images and checksum.
+4. The store images are checked in. To refresh them, install ImageMagick (convert, or set IMAGEMAGICK=magick for version 7), Inter and Noto Sans CJK KR and run npm run assets. Inspect all images. The UI renderer uses packaged HTML, CSS and worker logic with test domains, fixture browser APIs and isolated settings.
+5. To refresh the bilingual [product films](../examples/focus-story/README.md), run npm run film with FFmpeg installed.
+6. Run npm run kit. Only the smaller versioned extension ZIP is for upload. The companion kit holds listing copy, instructions, images, an offline bilingual video player and checksum.
+
+## Publisher identity
+
+The original [2lab-ai GitHub organization avatar](https://avatars.githubusercontent.com/u/214912133?v=4) is checked in as store/assets/src/2lab-ai.jpg. Its SHA-256 is 15cc0bfbd31c34f1a8417d13f68005744aa4d734e4760a6e20288ef1515972a9. Icons and the Edge store logo are resized grayscale PNGs. The extension loads no remote images. If the organization changes its avatar, replace the local source, update this checksum and rerun npm run assets.
 
 ## Delivery
 

@@ -4,14 +4,14 @@
 
 | 항목 | 입력 또는 첨부 |
 | --- | --- |
-| 패키지 | toolbox-for-brain-0.3.1.zip |
+| 패키지 | toolbox-for-brain-0.3.2.zip |
 | 표시 이름 | Toolbox for Brain |
 | 기본 언어 / 추가 언어 | English / 한국어 |
 | 권장 카테고리 | Productivity. 포털에 표시되는 가장 가까운 생산성 분야 선택 |
 | 배포 범위 제안 | Public, 전체 시장, 무료. 최종 배포 범위는 게시자가 선택 |
-| 지원 페이지 | https://github.com/2lab-ai/tools/issues |
-| 웹사이트 | https://github.com/2lab-ai/tools |
-| 개인정보처리방침 | https://github.com/2lab-ai/tools/blob/main/PRIVACY.md |
+| 지원 페이지 | https://github.com/2lab-ai/toolbox-for-brain/issues |
+| 웹사이트 | https://github.com/2lab-ai/toolbox-for-brain |
+| 개인정보처리방침 | https://github.com/2lab-ai/toolbox-for-brain/blob/main/PRIVACY.md |
 | 단일 목적, 권한별 사유, 데이터 처리 | permissions.txt |
 | 원격 코드 | No |
 | 심사자 메모 | edge-certification-notes.txt |
@@ -31,4 +31,4 @@
 
 방문 주소와 화면 요소를 기기에서 처리하며 개발사가 외부로 수집하거나 전송하는 데이터는 없습니다. URL이나 페이지 내용에 대한 접근을 묻는 경우에는 로컬 접근 사실과 사용 목적을 밝힙니다. 외부 수집만 묻는 항목은 해당 사항이 없습니다. 실제 포털의 정의와 개인정보처리방침을 대조하고 게시자가 사실에 맞는 선언에만 동의합니다.
 
-기존 저장소 이름을 변경했다면 위 링크와 permissions.txt의 주소를 새 공개 URL로 바꾸고 비로그인 창에서 열리는지 확인하세요.
+제출 전 공개 링크를 비로그인 창에서 확인하세요.

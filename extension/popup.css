@@ -17,6 +17,10 @@ button.primary:hover{background:#333333}
 .line{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0;overflow-wrap:anywhere}
 header{background:var(--white);border-bottom:1px solid var(--line);padding:16px 0;font-size:18px;font-weight:730;letter-spacing:-.5px}
+header .mark{display:block;border-radius:20%}
+.identity{display:grid;line-height:1.17;gap:2px}
+.identity small{color:var(--quiet);font-size:12px;font-weight:550;letter-spacing:0}
+.popup .identity small{font-size:11px}
 .options header>div,.options main{width:min(1020px,92%);margin:auto}
 .options main{padding:26px 0}
 .intro{margin:6px 0 21px;color:var(--quiet);font-size:16px}
@@ -46,7 +50,7 @@ input[type=time]{margin-top:5px}
 #filters label{margin:4px 0}
 #message:not(:empty){margin-top:14px;font-size:14px;color:var(--brand)}
 .popup{width:316px;background:var(--white);font-size:14px}
-.popup header{font-size:15px;letter-spacing:-.35px;padding:14px 18px;gap:8px}
+.popup header{font-size:15px;letter-spacing:-.35px;padding:11px 18px;gap:10px}
 .popup main{padding:18px 18px 20px}
 .popup .link{border:none;font-size:13px;color:var(--brand);padding:4px 0 4px 8px;letter-spacing:-.25px}
 #site{font-size:18px;letter-spacing:-.6px}
