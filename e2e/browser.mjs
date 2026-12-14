@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {checkShorts} from './shorts.mjs';
 
 const extension = path.resolve('extension');
 const context = await chromium.launchPersistentContext('',{
@@ -58,8 +59,11 @@ try {
   await site.goto('https://www.youtube.com/watch?v=sample');
   await site.waitForSelector('.yt-tools-fs',{state:'attached'});
   await site.locator('ytd-reel-shelf-renderer').waitFor({state:'hidden'});
+  await checkShorts(site);
   await page.uncheck('#shorts');
-  await site.locator('ytd-reel-shelf-renderer').waitFor({state:'visible'});
+  for (const selector of ['ytd-reel-shelf-renderer','#shorts-full','#shorts-mini','#shorts-tile']) {
+    await site.locator(selector).waitFor({state:'visible'});
+  }
   await page.goto(base+'popup.html');
   await page.waitForSelector('#site:not(:empty)');
   assert.deepEqual(errors,[]);
