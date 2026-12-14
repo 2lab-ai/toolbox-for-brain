@@ -5,7 +5,10 @@
     const root = document.documentElement;
     const inert = root.hasAttribute('inert');
     if (!inert) root.setAttribute('inert', '');
-    // Keep the site's own inline styles intact, including changes during a block.
+    // Only an inline !important filter needs an inline override.
+    const style = root.style;
+    const previous = style.getPropertyPriority('filter') === 'important' && style.filter;
+    if (previous) style.setProperty('filter','grayscale(1)','important');
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(':root { filter:grayscale(1)!important; overflow:hidden!important; pointer-events:none!important; touch-action:none!important }');
     document.adoptedStyleSheets.push(sheet);
@@ -28,13 +31,17 @@
     return () => {
       controller.abort();
       if (!inert) root.removeAttribute('inert');
+      if (previous && style.filter === 'grayscale(1)' && style.getPropertyPriority('filter') === 'important')
+        style.setProperty('filter',previous,'important');
       document.adoptedStyleSheets = document.adoptedStyleSheets.filter(s=>s!==sheet);
     };
   }
 
   async function refresh(native = false) {
     const current = ++revision;
-    const blocked = await chrome.runtime.sendMessage({type:'blocked',native}).catch(()=>undefined);
+    // Browser-provided intermediate origins only. The worker already knows the frame and tab URLs.
+    const parents = native ? [] : Array.from(location.ancestorOrigins).slice(0,-1).filter(o=>/^https?:\/\//.test(o));
+    const blocked = await chrome.runtime.sendMessage({type:'blocked',native,parents}).catch(()=>undefined);
     if (current !== revision || typeof blocked !== 'boolean') return;
     if (blocked && native) return location.reload(); // Reapply request blocking to this frame only.
     if (!!release === blocked) return;
@@ -43,7 +50,9 @@
   }
 
   chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-    if (msg?.type !== 'blockChanged' || sender.id !== chrome.runtime.id) return;
+    if (sender.id !== chrome.runtime.id) return;
+    if (msg?.type === 'blockReady') return reply(true);
+    if (msg?.type !== 'blockChanged') return;
     reply(true); // Acknowledge before requesting the worker's updated decision.
     if (!msg.native || window !== top) refresh(msg.native);
   });

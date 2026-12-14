@@ -39,12 +39,17 @@ async function interrupt(blocked, grayscale) {
   const tabs = await chrome.tabs.query({url: ['https://*/*','http://*/*']});
   await Promise.all(tabs.map(async tab => {
     try {
-      if (!tab.url || tab.pendingUrl) return;
+      if (!tab.url || (!grayscale && tab.pendingUrl)) return;
       const match = blocked(hostname(tab.url));
       if (!grayscale && match) return await chrome.tabs.reload(tab.id);
       // An allowed page may embed a blocked site. Each frame checks itself.
-      const ready = await chrome.tabs.sendMessage(tab.id,{type:'blockChanged',native:!grayscale}).catch(()=>false);
-      if (match && !ready) await chrome.tabs.reload(tab.id); // Native error page or pre-install tab
+      await chrome.tabs.sendMessage(tab.id,{type:'blockChanged',native:!grayscale}).catch(()=>{});
+      // Keep the current document up to date if a pending navigation is canceled.
+      // A child can answer a broadcast even when the top page predates installation.
+      if (match && !tab.pendingUrl) {
+        const ready = await chrome.tabs.sendMessage(tab.id,{type:'blockReady'},{frameId:0}).catch(()=>false);
+        if (!ready) await chrome.tabs.reload(tab.id);
+      }
     } catch { /* Tab closed during reconciliation. */ }
   }));
 }
@@ -134,7 +139,11 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       if (!activeMode || !rules.length) return false;
       const {pause} = await session.get('pause');
       const {blocked} = plan(rules,pause,new Date());
-      return blocked(hostname(sender.url)) || !!(sender.frameId && sender.tab.url && blocked(hostname(sender.tab.url)));
+      if (blocked(hostname(sender.url))) return true;
+      if (!sender.frameId) return false;
+      if (sender.tab.url && blocked(hostname(sender.tab.url))) return true;
+      return grayscale && Array.isArray(msg.parents) && msg.parents.some(origin=>
+        /^https?:\/\//.test(origin) && new URL(origin).origin === origin && blocked(hostname(origin)));
     }).then(reply,()=>reply(false));
     return true;
   }

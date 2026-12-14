@@ -40,7 +40,7 @@ try {
   const gray = (frame,expected=true)=>frame.waitForFunction(wanted=>
     getComputedStyle(document.documentElement).filter.includes('grayscale(')===wanted,expected);
   const child=site.frame({url:'https://other.test/player'});
-  for (const frame of [site,child]) {
+  const play = async frame=>{
     await frame.evaluate(()=>{
       const canvas=document.createElement('canvas');
       const video=document.querySelector('video');
@@ -49,7 +49,8 @@ try {
       video.play();
     });
     await frame.waitForFunction(()=>!document.querySelector('video').paused);
-  }
+  };
+  for (const frame of [site,child]) await play(frame);
   await site.focus('input');
   await page.bringToFront();
   await page.fill('#host','127.0.0.1');
@@ -127,9 +128,37 @@ try {
 
   // An embedded blocked site changes mode without reloading its allowed parent.
   const player=site.frame({url:'https://other.test/player'});
+  await site.route('https://media.test/**',route=>route.fulfill({contentType:'text/html',body:sample}));
+  await player.evaluate(()=>new Promise(resolve=>{
+    const frame=document.createElement('iframe');
+    frame.src='https://media.test/embed';
+    frame.onload=()=>resolve();
+    document.body.append(frame);
+  }));
+  const media=site.frame({url:'https://media.test/embed'});
+  await play(media);
   await send({type:'add',rule:{host:'other.test',mode:'timed'}});
   await gray(player);
   await gray(site,false);
+  await gray(media);
+  assert(await media.locator('video').evaluate(v=>v.paused));
+  await send({type:'start',host:'other.test',duration:5});
+  await gray(media,false);
+  await gray(player,false);
+  await play(media);
+  await player.evaluate(()=>document.documentElement.style.setProperty('filter','opacity(0.7)','important'));
+  await send({type:'stop'});
+  await gray(player);
+  await gray(media);
+  assert(await media.locator('video').evaluate(v=>v.paused));
+  await send({type:'start',host:'other.test',duration:5});
+  await gray(player,false);
+  assert.deepEqual(await player.evaluate(()=>{
+    const style=document.documentElement.style;
+    return [style.filter,style.getPropertyPriority('filter')];
+  }),['opacity(0.7)','important']);
+  await send({type:'stop'});
+  await gray(player);
   const denied=site.waitForEvent('requestfailed',r=>r.url()==='https://other.test/player');
   await page.uncheck('#grayscale');
   assert.match((await denied).failure().errorText,/ERR_BLOCKED_BY_CLIENT|ERR_BLOCKED_BY_ADMINISTRATOR/);

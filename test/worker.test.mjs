@@ -97,3 +97,28 @@ test('grayscale defaults on, replies only for the actual web sender and respects
   assert.deepEqual((await dnr.getDynamicRules())[0].condition.requestDomains,['old.test']);
   assert.deepEqual(reloaded,[1]);
 });
+
+test('pending navigation keeps the current document informed without reloading the tab', async t=>{
+  const tab={id:7,url:'https://current.test/',pendingUrl:'https://next.test/'};
+  t.mock.method(chrome.tabs,'query',async()=>[tab]);
+  const changes=[];
+  t.mock.method(chrome.tabs,'sendMessage',async(id,msg)=>{changes.push(msg.type);return false;});
+  await local.set({grayscale:true,rules:[]});
+  reloaded.length=0;
+  await send({type:'add',rule:{host:'current.test',mode:'timed'}});
+  await send({type:'start',host:'current.test',duration:5});
+  assert.deepEqual(changes,['blockChanged','blockChanged']);
+  assert.deepEqual(reloaded,[]);
+});
+
+test('a responding subframe cannot mask a missing top-level guard', async t=>{
+  t.mock.method(chrome.tabs,'query',async()=>[{id:8,url:'https://before.test/'}]);
+  t.mock.method(chrome.tabs,'sendMessage',async(id,msg,target)=>{
+    if (target?.frameId===0) throw Error('No receiver in this frame');
+    return true;
+  });
+  await local.set({grayscale:true,rules:[]});
+  reloaded.length=0;
+  await send({type:'add',rule:{host:'before.test',mode:'strict'}});
+  assert.deepEqual(reloaded,[8]);
+});
