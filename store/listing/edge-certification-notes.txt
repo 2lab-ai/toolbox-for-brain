@@ -1,0 +1,10 @@
+Toolbox for Brain 0.3.0 for Microsoft Edge desktop. No account, credentials, payment or external service is needed.
+
+1. Open https://example.com/ and click the extension icon. Click Block this site. Edge may show its standard blocked-by-client page. This is expected. The extension does not replace browser error pages.
+2. Reopen the popup on that tab. Choose 15m. The page should reload and a countdown should appear when you reopen the popup. Choose End break to reapply the block. The default break covers all standard rules.
+3. In Settings add example.org under Always block. Start a break for example.com. Confirm example.org remains blocked. Remove the rules using the cross buttons.
+4. Add a weekly schedule for example.com covering the current local weekday and time. Check that the block applies even during a break. Remove the schedule.
+5. Expand Break settings and YouTube. Switch on individual filters, open www.youtube.com, and compare the home feed or a watch page before and after. No sign-in is required for the extension. YouTube availability may vary. On a video page, use Video size in the popup and turn off Fullscreen only to try zoom in a window.
+6. Export and reimport a JSON rules file in Settings. The list should stay deduplicated.
+
+The extension uses browser-managed request rules and local storage. Site settings are user-defined. No rule ships preconfigured. It contains no remote executable code or analytics. A break ends when its timer expires or the browser session ends. Device sleep can delay alarm delivery until wake.

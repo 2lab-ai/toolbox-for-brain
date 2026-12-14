@@ -1,0 +1,7 @@
+Block the site you are looking at with one click. When you want a short break, open Toolbox for Brain on the blocked page and choose 5, 10, 15, 30 or 60 minutes. The timer shows how long you have left. End a break early or let blocking resume automatically.
+
+The default break opens all standard sites. In Settings, limit breaks to the current site, keep specific sites blocked through every break or schedule blocks by day and local time. A schedule can run past midnight. Rules apply to subdomains. Blocking reloads matching open tabs, so save unfinished work before adding a rule.
+
+On desktop YouTube, choose whether to hide Shorts links and shelves, the home feed, related videos or comments. Direct video links still work. Open Video size on YouTube to zoom, stretch or reposition the player image, with an optional fullscreen-only mode.
+
+Settings stay on this device. Export or merge your site rules as JSON. No account, ads or tracking. The extension reads tab addresses locally to apply your rules. The publisher receives no browsing data.

@@ -62,7 +62,7 @@ jobs:
           node-version: 22
 
       - name: Build zip
-        run: node scripts/build-zip.mjs
+        run: npm run kit
 
       - name: Zip contents equal extension/ at the tagged commit
         env:
@@ -92,7 +92,7 @@ jobs:
             echo
             echo "Check it with \`sha256sum toolbox-for-brain-${VERSION}.zip\` (macOS: \`shasum -a 256 toolbox-for-brain-${VERSION}.zip\`)."
           } > "$RUNNER_TEMP/release-notes.md"
-          gh release create "$TAG" "$ZIP" --verify-tag --title "toolbox-for-brain ${VERSION}" --notes-file "$RUNNER_TEMP/release-notes.md"
+          gh release create "$TAG" "$ZIP" "$ZIP.sha256" "dist/toolbox-for-brain-${VERSION}-edge-kit.zip" --verify-tag --title "toolbox-for-brain ${VERSION}" --notes-file "$RUNNER_TEMP/release-notes.md"
 
   # Submits the released zip to the existing Edge Add-ons product. Microsoft still reviews it
   # (up to seven business days); this does not publish listing text. Without the three secrets
