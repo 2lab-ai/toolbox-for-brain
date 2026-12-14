@@ -18,6 +18,7 @@ $('#mode').onchange();
 
 function render(result) {
   rules = result.rules;
+  $('#grayscale').checked = result.grayscale;
   $('#list').replaceChildren();
   $('#count').textContent = rules.length;
   if (!rules.length) $('#list').append(element('p', t('empty'), 'sub'));
@@ -74,6 +75,14 @@ $('#file').onchange = async () => {
     notice('imported');
   } catch (e) { fail(e.message === 'limit' ? e : Error('invalid')); }
   $('#file').value='';
+};
+$('#grayscale').onchange = async ({target}) => {
+  target.disabled = true;
+  try {
+    render(await request({type:'grayscale',enabled:target.checked}));
+    notice('saved');
+  } catch (e) { target.checked = !target.checked; fail(e); }
+  finally { target.disabled = false; }
 };
 function refresh() { request({type:'status'}).then(render).catch(fail); }
 refresh();

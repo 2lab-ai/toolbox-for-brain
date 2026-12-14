@@ -9,7 +9,12 @@ assert.equal(m.version,JSON.parse(fs.readFileSync('package.json')).version);
 assert.equal(m.name,'Toolbox for Brain');
 assert.deepEqual(m.permissions.sort(),['alarms','declarativeNetRequest','storage','tabs']);
 assert(!m.host_permissions && !m.optional_host_permissions && !m.externally_connectable && !m.update_url);
-for(const cs of m.content_scripts) assert.deepEqual(cs.matches,['https://www.youtube.com/*']);
+const youtube = ['https://www.youtube.com/*'];
+assert.deepEqual(m.content_scripts,[
+  {matches:['http://*/*','https://*/*'],js:['content/block.js'],all_frames:true,run_at:'document_start'},
+  {matches:youtube,js:['content/filters.js'],run_at:'document_start'},
+  {matches:youtube,js:['content/resize.js'],all_frames:false}
+]);
 const files = fs.readdirSync('extension',{recursive:true}).filter(f=>fs.statSync('extension/'+f).isFile());
 const expected = [
   'manifest.json', m.action.default_popup, m.options_ui.page, m.background.service_worker,

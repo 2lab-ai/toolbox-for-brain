@@ -78,7 +78,7 @@
     "message": "Add rule"
   },
   "interrupt": {
-    "message": "Blocking reloads matching open tabs. Save unfinished work first."
+    "message": "Blocking can reload matching tabs. Save unfinished work first."
   },
   "rules": {
     "message": "Your sites"
@@ -139,6 +139,12 @@
   },
   "advanced": {
     "message": "Break settings and YouTube"
+  },
+  "grayscale": {
+    "message": "Show blocked sites in grayscale"
+  },
+  "grayscaleHint": {
+    "message": "Pages load but clicks, typing and scrolling are disabled. Turn this off to stop pages from loading."
   },
   "perSite": {
     "message": "Only allow the current site during a break"

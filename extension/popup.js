@@ -34,7 +34,7 @@ async function run(msg) {
     notice();
     const result = await request(msg);
     render(result);
-    if (msg.type === 'start' && host && !plan(result.rules,result.pass,new Date()).blocked(host)) {
+    if (msg.type === 'start' && !result.grayscale && host && !plan(result.rules,result.pass,new Date()).blocked(host)) {
       const current = await chrome.tabs.get(tab.id);
       if (current.url === tab.url) await chrome.tabs.reload(tab.id);
     }

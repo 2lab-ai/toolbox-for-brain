@@ -57,6 +57,12 @@ try {
     await options.click('form .primary');
     await options.waitForSelector('.rule:nth-child(4)');
     await options.click('#advanced summary');
+    assert.equal(await options.locator('#grayscale:checked').count(),1);
+    assert.equal(await options.locator('#filters input:checked').count(),0);
+    await options.uncheck('#grayscale');
+    await options.waitForFunction(async()=> (await chrome.storage.local.get()).grayscale===false);
+    await options.check('#grayscale');
+    await options.waitForFunction(async()=> (await chrome.storage.local.get()).grayscale===true);
     await options.check('#perSite');
     await options.check('#shorts');
     await options.waitForFunction(async()=> (await chrome.storage.local.get()).shorts);

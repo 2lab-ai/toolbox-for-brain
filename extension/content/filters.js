@@ -3,8 +3,10 @@
     shorts: [
       'ytd-reel-shelf-renderer', 'ytd-rich-shelf-renderer[is-shorts]',
       'ytd-rich-section-renderer:has(a[href^="/shorts/"])',
-      'ytd-guide-entry-renderer:has(a[href="/shorts"])',
-      'ytd-mini-guide-entry-renderer:has(a[href="/shorts"])',
+      // The full guide can omit href. Don't hide a channel link named Shorts.
+      ':is(ytd-guide-entry-renderer,ytd-mini-guide-entry-renderer):has(' +
+        'a[href="/shorts"],a[href^="/shorts/"],a[href^="/shorts?"],' +
+        'a#endpoint:not([href])[title="Shorts"])',
       'ytd-video-renderer:has(a[href^="/shorts/"])',
       'ytd-rich-item-renderer:has(a[href^="/shorts/"])',
       'ytm-shorts-lockup-view-model', 'ytd-reel-item-renderer'
