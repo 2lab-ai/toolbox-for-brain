@@ -46,7 +46,7 @@ try {
       const video=document.querySelector('video');
       video.srcObject=canvas.captureStream();
       canvas.getContext('2d').fillRect(0,0,10,10);
-      video.play();
+      return video.play();
     });
     await frame.waitForFunction(()=>!document.querySelector('video').paused);
   };
