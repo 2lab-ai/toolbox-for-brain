@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Toolbox for Brain · 2lab.ai</title>
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}
+    body{margin:0;background:#0a0a0a;color:white;font:16px/1.55 Inter,system-ui,sans-serif;word-break:keep-all}
+    main{width:min(1080px,92vw);margin:0 auto;padding:26px 0 40px}
+    header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    header,footer{justify-content:space-between}header{margin-bottom:24px}
+    b{font-size:20px;letter-spacing:-.04em}small,p{color:#bfbfbf}
+    a{color:inherit;text-decoration-color:#686868;text-underline-offset:4px}
+    nav a{display:block;border:1px solid #444;padding:6px 16px;border-radius:8px;text-decoration:none}
+    nav a[aria-current=page],a:hover{color:#111;background:white}
+    a:focus-visible{outline:2px solid white;outline-offset:4px}
+    video{width:100%;display:block;max-height:72vh;aspect-ratio:8/5;background:black;border:1px solid #333;border-radius:14px}
+    footer{margin-top:22px}p{max-width:790px;margin:14px 0;font-size:15px}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><b>Toolbox for Brain</b> &nbsp; <small>2lab.ai</small></div>
+    <nav aria-label="Language"><a id="en" href="?lang=en" lang="en">English</a><a id="ko" href="?lang=ko" lang="ko">한국어</a></nav>
+  </header>
+  <video controls playsinline preload="metadata" aria-label="Toolbox for Brain"></video>
+  <footer><strong id="caption"></strong><nav><a id="download" download></a><a href="https://github.com/2lab-ai/toolbox-for-brain">GitHub ↗</a></nav></footer>
+  <p id="note"></p>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') === 'ko' || (!q.has('lang') && navigator.language.startsWith('ko')) ? 'ko' : 'en';
+const ko = lang === 'ko';
+document.documentElement.lang=lang;
+const base = 'assets/focus-story' + (ko ? '-ko' : '');
+const video = document.querySelector('video');
+video.poster=base+'-poster.png';
+video.src=base+'.mp4';
+document.getElementById(lang).setAttribute('aria-current','page');
+document.querySelector('#caption').textContent = ko ? '36초로 보는 사이트 차단과 15분 허용' : 'How a 15-minute break works in 36 seconds';
+document.querySelector('#download').textContent = ko ? 'MP4 다운로드' : 'Download MP4';
+document.querySelector('#download').href=video.src;
+document.querySelector('#note').textContent = ko ? '소리 없이 볼 수 있습니다. 실제 확장 화면에 예시 사이트를 넣었고, 브라우저 동작은 테스트 환경에서 재현했습니다. 시간은 빠르게 흐릅니다.' : 'All text is on screen. This demo uses the packaged interface with example sites and simulated browser events. The timer is accelerated.';
+</script>
+</body>
+</html>

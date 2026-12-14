@@ -12,6 +12,14 @@ function png(file,w,h) {
 try {
   for (const suffix of ['.zip','.zip.sha256']) fs.copyFileSync('dist/'+name+suffix,stage+'/'+name+suffix);
   fs.copyFileSync('PRIVACY.md',stage+'/PRIVACY.md');
+  fs.mkdirSync(stage+'/video/assets',{recursive:true});
+  fs.copyFileSync('docs/index.html',stage+'/video/index.html');
+  for (const suffix of ['', '-ko']) {
+    for (const ext of ['.mp4','-poster.png']) {
+      const file='assets/focus-story'+suffix+ext;
+      fs.copyFileSync('docs/'+file,stage+'/video/'+file);
+    }
+  }
   fs.cpSync('store/listing',stage+'/listing',{recursive:true});
   fs.cpSync('store/assets',stage+'/assets',{recursive:true,filter:src=>!src.endsWith('/src')});
   fs.copyFileSync('store/listing/submission-checklist.md',stage+'/START-HERE.md');

@@ -23,4 +23,4 @@ Data usage
 No personal information is transmitted to or collected by the publisher or a third party. Tab URLs and YouTube page elements are processed locally. User-entered site rules and settings stay in the local browser profile. No telemetry, tracking, advertising, sale or transfer. User-initiated exports create local JSON files.
 
 Privacy policy URL
-https://github.com/2lab-ai/tools/blob/main/PRIVACY.md
+https://github.com/2lab-ai/toolbox-for-brain/blob/main/PRIVACY.md

@@ -1,7 +1,7 @@
 {
   "name": "toolbox-for-brain",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -13,7 +13,8 @@
     "e2e": "node e2e/browser.mjs",
     "assets": "node scripts/assets.mjs && node e2e/interface.mjs --screens",
     "kit": "npm run zip && node scripts/kit.mjs",
-    "ui": "node e2e/interface.mjs"
+    "ui": "node e2e/interface.mjs",
+    "film": "node examples/focus-story/render.mjs && node examples/focus-story/preview.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"

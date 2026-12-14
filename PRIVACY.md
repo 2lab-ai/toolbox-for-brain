@@ -15,7 +15,7 @@ Toolbox for Brain helps you decide which websites and video distractions to bloc
 
 Review or delete individual rules and change preferences in Settings. Export creates a plain JSON file of site rules only, in a location managed by your browser. Import merges rules locally. Keep that file private and delete it manually when no longer needed. Removing the extension removes its extension storage. It does not remove previously exported files or browser history.
 
-Questions can be submitted via [project support](https://github.com/2lab-ai/tools/issues). Issues are public. Please omit personal data and site lists. We will update this page if the extension's data practices change.
+Questions can be submitted via [project support](https://github.com/2lab-ai/toolbox-for-brain/issues). Issues are public. Please omit personal data and site lists. We will update this page if the extension's data practices change.
 
 ## 한국어 안내
 
@@ -25,4 +25,4 @@ Toolbox for Brain은 Microsoft Edge에서 사용자가 지정한 사이트와 �
 - 사이트 목록, 예약 시간, 허용 범위, 유튜브 화면 설정은 이 기기의 확장 저장소에 남습니다. 이전 버전에서 가져오지 못한 항목은 확인을 위해 기기에 보관할 수 있습니다. 임시 허용 정보는 브라우저 세션 종료 시까지 유지됩니다.
 - www.youtube.com에서는 선택한 영역을 숨기고 영상 크기와 위치를 조정합니다. 사이트를 이용할 때 발생하는 해당 사이트와의 통신에는 각 사이트 정책이 적용됩니다. 개발사는 데이터를 판매하거나 공유하지 않습니다.
 - 설정에서 규칙을 확인·삭제하거나 기본값을 바꿀 수 있습니다. 내보낸 JSON에는 규칙이 평문으로 포함됩니다. 가져오기는 기기에서 목록을 병합합니다. 확장 프로그램을 제거하면 확장 저장소가 삭제됩니다. 내려받은 파일과 브라우저 기록은 따로 삭제해야 합니다.
-- [공개 문의 게시판](https://github.com/2lab-ai/tools/issues)에 문의할 때는 개인 정보와 실제 사이트 목록을 제외해 주세요. 데이터 처리 방식이 바뀌면 이 문서를 갱신합니다.
+- [공개 문의 게시판](https://github.com/2lab-ai/toolbox-for-brain/issues)에 문의할 때는 개인 정보와 실제 사이트 목록을 제외해 주세요. 데이터 처리 방식이 바뀌면 이 문서를 갱신합니다.
