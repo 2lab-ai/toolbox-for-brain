@@ -1,5 +1,7 @@
 # <img src="extension/icons/48.png" alt="2lab.ai" width="38" height="38"> Toolbox for Brain
 
+[![Microsoft Edge Add-ons](https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&query=%24.version&prefix=v&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fdfjoacjdmmcaclholnplejodomdcgpkm&color=0078D7)](https://microsoftedge.microsoft.com/addons/detail/toolbox-for-brain/dfjoacjdmmcaclholnplejodomdcgpkm)
+
 **Block a site once. Choose how long to let it back in.**
 
 You open a stream for five minutes. An hour later, it’s still playing.
@@ -43,6 +45,10 @@ There is no required setup. Your list starts empty. More specific rules live in 
 [![Weekly schedule and block rules](store/assets/screenshots/en/02-schedule.png)](store/assets/screenshots/en/02-schedule.png)
 
 ## Install
+
+Install Toolbox for Brain from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/toolbox-for-brain/dfjoacjdmmcaclholnplejodomdcgpkm). Edge updates the extension automatically.
+
+**Alternatively, install manually from source**
 
 1. [Download this repository](https://github.com/2lab-ai/toolbox-for-brain/archive/refs/heads/main.zip) and extract it, or clone it with the command below.
 2. Open `edge://extensions`, enable **Developer mode**, then click **Load unpacked**.
