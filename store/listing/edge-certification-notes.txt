@@ -1,7 +1,8 @@
-Toolbox for Brain 0.3.2 for Microsoft Edge desktop. No account, credentials, payment or external service is needed.
+Changed in 0.3.3: Fixed a hang in the popup, block list and grayscale controls when another tab did not respond.
+No account, credentials, payment or external service is needed.
 
 1. Open https://example.com/ and click the extension icon. Click Block this site. With site access enabled, the page should turn grayscale. The link should no longer respond to clicks.
-2. Reopen the popup on that tab. Choose 15m. Color and interaction should return and a countdown should appear when you reopen the popup. Choose End break to reapply the block. The default break covers all standard rules. In Settings, expand Break settings and YouTube. Turn off Show blocked sites in grayscale and check that Edge blocks navigation to example.com. Turn it back on to restore the grayscale page.
+2. Reopen the popup and choose 15m. Color and interaction should return. Reopen it to see the countdown. Choose End break to reapply the block. The default break covers all standard rules. Repeat step 1 on example.net. Verify both sites appear in Settings. Expand Break settings and YouTube. Turn off Show blocked sites in grayscale and check that Edge blocks navigation to both sites. Turn it back on and reload both sites to verify grayscale.
 3. In Settings add example.org under Always block. Start a break for example.com. Confirm example.org remains blocked. Remove the rules using the cross buttons.
 4. Add a weekly schedule for example.com covering the current local weekday and time. Check that the block applies even during a break. Remove the schedule.
 5. Expand Break settings and YouTube. Switch on individual filters, open www.youtube.com, and compare the home feed or a watch page before and after. No sign-in is required for the extension. YouTube availability may vary. On a video page, use Video size in the popup and turn off Fullscreen only to try zoom in a window.

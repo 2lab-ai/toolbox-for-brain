@@ -4,7 +4,7 @@
 
 | 항목 | 입력 또는 첨부 |
 | --- | --- |
-| 패키지 | toolbox-for-brain-0.3.2.zip |
+| 패키지 | toolbox-for-brain-0.3.3.zip |
 | 표시 이름 | Toolbox for Brain |
 | 기본 언어 / 추가 언어 | English / 한국어 |
 | 권장 카테고리 | Productivity. 포털에 표시되는 가장 가까운 생산성 분야 선택 |

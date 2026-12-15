@@ -4,6 +4,7 @@ import {once} from 'node:events';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {checkShorts} from './shorts.mjs';
+import {checkStalledTab} from './stalled-tab.mjs';
 
 const extension = path.resolve('extension');
 const context = await chromium.launchPersistentContext('',{
@@ -202,8 +203,11 @@ try {
   }
   await page.goto(base+'popup.html');
   await page.waitForSelector('#site:not(:empty)');
+  await send({type:'delete',key:JSON.stringify({host:'other.test',mode:'timed'})});
+  await send({type:'grayscale',enabled:true});
+  await checkStalledTab(context,base,gray);
   assert.deepEqual(errors,[]);
-  console.log('Loaded unpacked MV3. Verified grayscale, input, media, native blocking, breaks, strict blocking, popup, filters and video controls.');
+  console.log('Loaded unpacked MV3. Verified grayscale, input, media, native blocking, breaks, strict blocking, popup, filters, video controls and settings with a stalled tab.');
 } finally {
   server.close();
   await context.close();
