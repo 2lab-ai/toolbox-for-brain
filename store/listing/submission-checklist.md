@@ -1,7 +1,7 @@
 # Edge 첫 제출 순서
 
 1. [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview)에 Microsoft Edge 게시자 계정으로 로그인하고 새 확장 프로그램을 만듭니다. 이미 같은 제품이 있다면 해당 제품을 선택합니다.
-2. Packages에 **toolbox-for-brain-0.3.2.zip** 한 개를 올립니다. edge-kit 파일에는 설명서와 이미지도 포함되어 있으므로 그 파일을 직접 올리지 않습니다.
+2. Packages에 **toolbox-for-brain-0.3.3.zip** 한 개를 올립니다. edge-kit 파일에는 설명서와 이미지도 포함되어 있으므로 그 파일을 직접 올리지 않습니다.
 3. Availability와 Properties에서 공개 범위, 시장, 지원 주소, 분류를 검토합니다. 구체적인 입력값은 listing/edge-addons.md에 있습니다.
 4. Privacy에서 listing/permissions.txt를 항목별로 복사하고 개인정보처리방침 URL을 로그아웃한 창에서 확인합니다. 게시자 본인이 실제 데이터 처리와 일치하는 내용을 확인하고 체크합니다.
 5. 한국어와 영어의 Details에 각각 listing/ko.txt와 listing/en.txt, 300×300 로고, 언어별 스크린샷 3장과 프로모션 타일을 넣습니다. 스크린샷과 프로모션 타일은 선택 사항입니다.

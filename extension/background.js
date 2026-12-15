@@ -35,26 +35,31 @@ async function replace(scope, desired) {
 }
 
 const hostname = url => new URL(url).hostname.replace(/\.$/, '');
-async function interrupt(blocked, grayscale) {
+let policyRevision = 0, currentBlocked;
+async function notifyTab(tab, grayscale, revision) {
+  if (!tab.url) return;
+  const host = hostname(tab.url), match = currentBlocked(host);
+  // Allowed pages can embed blocked sites. Notify even during a navigation
+  // in case it is canceled, but never wait on a frame's acknowledgement.
+  const notify = () => chrome.tabs.sendMessage(tab.id,{type:'blockChanged',native:!grayscale}).catch(()=>{});
+  if (grayscale || !match) notify();
+  if (!match || tab.pendingUrl) return;
+  if (grayscale) {
+    // A child can answer a broadcast even if the top page predates installation.
+    const ready = await chrome.tabs.sendMessage(tab.id,{type:'blockReady'},{frameId:0}).catch(()=>false);
+    if (ready || revision !== policyRevision) return;
+  }
+  const current = await chrome.tabs.get(tab.id);
+  if (revision !== policyRevision || current.url !== tab.url || current.pendingUrl) return;
+  if (currentBlocked(host)) await chrome.tabs.reload(tab.id);
+  else if (!grayscale) notify(); // A break began during tabs.get. Release the old grayscale lock.
+}
+
+async function interrupt(grayscale, revision) {
   const tabs = await chrome.tabs.query({url: ['https://*/*','http://*/*']});
-  await Promise.all(tabs.map(async tab => {
-    try {
-      if (!tab.url) return;
-      const match = blocked(hostname(tab.url));
-      if (!grayscale && match) {
-        if (!tab.pendingUrl) await chrome.tabs.reload(tab.id);
-        return;
-      }
-      // An allowed page may embed a blocked site. Each frame checks itself.
-      await chrome.tabs.sendMessage(tab.id,{type:'blockChanged',native:!grayscale}).catch(()=>{});
-      // Keep the current document up to date if a pending navigation is canceled.
-      // A child can answer a broadcast even when the top page predates installation.
-      if (match && !tab.pendingUrl) {
-        const ready = await chrome.tabs.sendMessage(tab.id,{type:'blockReady'},{frameId:0}).catch(()=>false);
-        if (!ready) await chrome.tabs.reload(tab.id);
-      }
-    } catch { /* Tab closed during reconciliation. */ }
-  }));
+  if (revision !== policyRevision) return;
+  // A tab can close at any step. Its failure must not affect other tabs.
+  for (const tab of tabs) notifyTab(tab, grayscale, revision).catch(()=>{});
 }
 
 async function sync(rules, pause, grayscale) {
@@ -81,12 +86,12 @@ async function sync(rules, pause, grayscale) {
   // shouldn't wake every frame. This contains rule domains, never tab URLs.
   const {grayRules} = await session.get('grayRules');
   const next = grayscale && state.dynamic.length ? JSON.stringify([state.dynamic,state.session]) : undefined;
-  if (next !== grayRules || changed || ended) {
-    await interrupt(state.blocked, grayscale);
+  const notify = next !== grayRules || changed || ended;
+  if (notify) {
     if (next) await session.set({grayRules:next});
     else await session.remove('grayRules');
   }
-  return state.pass;
+  return {state, notify};
 }
 
 async function handle(msg) {
@@ -116,10 +121,19 @@ async function handle(msg) {
     default: throw Error('invalid');
   }
   try {
-    const pass = await sync(rules, pause, grayscale);
+    const {state, notify} = await sync(rules, pause, grayscale);
     if (rules !== original) await local.set({rules});
     if (grayscale !== previous) await local.set({grayscale});
-    return {rules, pass, perSite, grayscale};
+    // A native break can change a pending tab query's decision without a new broadcast.
+    currentBlocked = state.blocked;
+    if (notify) {
+      const revision = ++policyRevision;
+      interrupt(grayscale, revision).catch(() => {
+        // Retry a failed tab query at the next sync. Null matches neither a rules string nor an absent key.
+        enqueue(() => revision === policyRevision && session.set({grayRules:null}));
+      });
+    }
+    return {rules, pass:state.pass, perSite, grayscale};
   } catch (err) {
     await sync(original, old, previous);
     throw err;
