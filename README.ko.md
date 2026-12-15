@@ -1,5 +1,7 @@
 # <img src="extension/icons/48.png" alt="2lab.ai" width="38" height="38"> Toolbox for Brain
 
+[![Microsoft Edge 추가 기능](https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&query=%24.version&prefix=v&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fdfjoacjdmmcaclholnplejodomdcgpkm&color=0078D7)](https://microsoftedge.microsoft.com/addons/detail/toolbox-for-brain/dfjoacjdmmcaclholnplejodomdcgpkm)
+
 **차단은 한 번. 다시 볼 때는 원하는 시간만큼.**
 
 ‘딱 5분만 보고 꺼야지.’ 인터넷 방송을 틀고 시계를 다시 보니 한 시간이 지나 있습니다.
@@ -43,6 +45,10 @@ Toolbox for Brain은 자주 열게 되는 사이트를 차단하고, 필요할 �
 ![설정 화면에서 사이트마다 다른 차단 규칙을 선택하는 예시](store/assets/screenshots/ko/02-schedule.png)
 
 ## 설치 방법
+
+[Microsoft Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/toolbox-for-brain/dfjoacjdmmcaclholnplejodomdcgpkm)에서 Toolbox for Brain을 설치하면 Edge가 자동으로 업데이트합니다.
+
+**소스에서 직접 설치하려면 아래 단계를 따르세요.**
 
 1. [소스 ZIP](https://github.com/2lab-ai/toolbox-for-brain/archive/refs/heads/main.zip)을 내려받아 압축을 풉니다.
 2. Edge 주소창에 `edge://extensions`를 입력하고 **개발자 모드**를 켭니다.
